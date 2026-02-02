@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <title>POS Liquid Glass</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <header>Mitra Cipta Solusi<div class="theme-toggle">
+      <span id="modeLabel">Light Mode</span>
+      <label class="dark-switch">
+        <input type="checkbox" id="darkToggle">
+        <span></span>
+      </label>
+    </div>
+
+  </header>
+  <section id="analysis" class="page hidden">
+
+    <h2>📊 Analisis Penjualan</h2>
+
+    <div class="stats">
+      <div class="stat-card">
+        <span>Total Transaksi</span>
+        <strong id="total-tx">0</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>Total Pendapatan</span>
+        <strong id="total-sales">Rp 0</strong>
+      </div>
+
+      <div class="stat-card">
+        <span>Item Terjual</span>
+        <strong id="total-items">0</strong>
+      </div>
+    </div>
+
+  </section>
+
+
+  <section id="pos" class="page">
+    <div class="pos">
+
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <h4>Kategori</h4>
+        <div id="kategori" class="list"></div>
+
+        <div id="brandBox" class="hidden">
+          <h4>Merek</h4>
+          <div id="brand" class="list"></div>
+        </div>
+      </aside>
+
+      <!-- CONTENT -->
+      <main class="content">
+
+        <!-- INPUT PRODUK -->
+        <div id="inputBox" class="input-row hidden">
+          <input id="productId" placeholder="ID Produk">
+          <input id="qty" type="number" placeholder="Qty">
+          <input id="price" placeholder="Harga">
+          <button onclick="addCart()">+</button>
+        </div>
+
+        <!-- KERANJANG -->
+        <table>
+          <thead>
+            <tr>
+              <th>Produk</th>
+              <th>Qty</th>
+              <th>Total</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="cart"></tbody>
+        </table>
+
+
+        <button onclick="printReceipt()" class="btn-print">
+          Cetak Struk
+        </button>
+
+      </main>
+
+      <!-- SUMMARY -->
+      <aside class="summary">
+        <h3 id="sub">Subtotal: Rp 0</h3>
+        <h3 id="ppn">PPN 11%: Rp 0</h3>
+        <h2 id="grand">Total: Rp 0</h2>
+        <button onclick="checkout()">Checkout & Cetak</button>
+      </aside>
+
+    </div>
+  </section>
+  <div id="receipt" class="receipt">
+    <h2>MITRA CIPTA SOLUSI</h2>
+    <p class="center">
+      Denpasar, Bali<br>
+      <span id="receipt-date"></span>
+    </p>
+
+
+    <hr>
+
+    <table class="receipt-table">
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+      <tbody id="receipt-items"></tbody>
+    </table>
+
+    <hr>
+
+    <p id="receipt-sub"></p>
+    <p id="receipt-ppn"></p>
+    <h3 id="receipt-total"></h3>
+
+    <p class="center">Terima kasih 🙏</p>
+  </div>
+
+
+  <script src="app.js"></script>
+</body>
+
+</html>
